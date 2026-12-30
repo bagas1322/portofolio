@@ -37,6 +37,7 @@ export default function FullGallery({ onBack }) {
     <motion.div
       ref={panelRef}
       className="full-gallery"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label="Design Archive"

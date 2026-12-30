@@ -61,8 +61,24 @@ export default function Navbar({
   const handleLinkClick = (e, id) => {
     e.preventDefault();
     setActiveId(id);
+    const wasOpen = menuOpen;
     setMenuOpen(false);
-    onNavigate?.(`#${id}`);
+    if (wasOpen) {
+      // Unlock Lenis and body overflow before triggering scroll to target section.
+      onUnlockScroll?.();
+      window.setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (onNavigate) {
+            onNavigate(`#${id}`);
+          } else {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }, 90);
+    } else {
+      onNavigate?.(`#${id}`);
+    }
   };
 
   return (
