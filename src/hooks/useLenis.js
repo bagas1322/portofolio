@@ -47,9 +47,14 @@ export function useLenis(active = true) {
       return;
     }
 
+    if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: options.immediate ? 'instant' : 'smooth' });
+      return;
+    }
+
     const element = typeof target === 'string' ? document.querySelector(target) : target;
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.scrollIntoView({ behavior: options.immediate ? 'auto' : 'smooth', block: 'start' });
     }
   }, []);
 

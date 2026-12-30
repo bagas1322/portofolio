@@ -6,6 +6,11 @@ import './Gallery.css';
 
 const PREVIEW_ITEMS = GALLERY_ITEMS.slice(0, 4);
 
+function getInitialMobile() {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+
 function PosterImage({ item }) {
   const [failed, setFailed] = useState(false);
 
@@ -34,12 +39,13 @@ function PosterImage({ item }) {
 export default function Gallery({ onOpenArchive }) {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
+  const viewportRef = useRef(null);
   const [scrollDistance, setScrollDistance] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(getInitialMobile);
   const [hoveredIdx, setHoveredIdx] = useState(null);
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
+    const mq = window.matchMedia('(max-width: 767px)');
     const syncMode = () => setIsMobile(mq.matches);
     syncMode();
     mq.addEventListener('change', syncMode);
@@ -49,6 +55,9 @@ export default function Gallery({ onOpenArchive }) {
   useEffect(() => {
     if (isMobile) {
       setScrollDistance(0);
+      if (viewportRef.current) {
+        viewportRef.current.scrollLeft = 0;
+      }
       return undefined;
     }
 
@@ -119,11 +128,14 @@ export default function Gallery({ onOpenArchive }) {
           </motion.button>
         </div>
 
-        <div className={`gallery-scroll__viewport ${isMobile ? 'is-mobile' : ''}`}>
+        <div
+          ref={viewportRef}
+          className={`gallery-scroll__viewport ${isMobile ? 'is-mobile' : ''}`}
+        >
           <motion.ul
             ref={trackRef}
             className="gallery-track"
-            style={isMobile ? undefined : { x }}
+            style={isMobile ? { x: 0 } : { x }}
             onMouseLeave={() => setHoveredIdx(null)}
           >
             {PREVIEW_ITEMS.map((item, idx) => {

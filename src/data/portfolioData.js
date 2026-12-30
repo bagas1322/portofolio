@@ -60,7 +60,7 @@ export const WEBSITE_PROJECTS = [
     category: 'Design Showcase',
     url: 'https://nirmana-studio-plum.vercel.app/',
     urlLabel: 'nirmana-studio-plum.vercel.app',
-    previewImage: '/assets/projects/nirmana-preview.png',
+    previewImage: '/assets/projects/nirmana-preview.jpg',
     description: 'Personal web showcase for graphic design and visual explorations.',
     techStack: [
       { id: 'react', label: 'React' },
@@ -75,7 +75,7 @@ export const WEBSITE_PROJECTS = [
     category: 'Web Utility',
     url: 'https://mori-coral-seven.vercel.app/',
     urlLabel: 'mori-coral-seven.vercel.app',
-    previewImage: '/assets/projects/mori-preview.png',
+    previewImage: '/assets/projects/mori-preview.jpg',
     description: 'Preset finder and link-to-video/audio media utility.',
     techStack: [
       { id: 'react', label: 'React' },
