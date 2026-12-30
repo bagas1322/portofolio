@@ -1,0 +1,70 @@
+:root {
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-glass: 32px;
+  --radius-full: 9999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --section-py: clamp(4.5rem, 10vw, 8.5rem);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 60;
+  --z-overlay: 80;
+  --z-preloader: 100;
+}
+
+[data-theme='light'] {
+  --bg: #F4F3EF;
+  --surface: #ECEAE4;
+  --surface-elevated: #E4E2DC;
+  --text-primary: #111113;
+  --text-secondary: #5E5D59;
+  --glass-bg: rgba(244, 243, 239, 0.72);
+  --glass-border: rgba(17, 17, 19, 0.08);
+  --glass-highlight: rgba(244, 243, 239, 0.85);
+  --accent: #111113;
+  --pill-bg: #111113;
+  --pill-text: #F4F3EF;
+  --focus-ring: #111113;
+  --overlay-bg: rgba(244, 243, 239, 0.94);
+  --timeline-accent: #3B5978;
+  --timeline-track: rgba(17, 17, 19, 0.12);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0E0E10;
+  --surface: #17171A;
+  --surface-elevated: #1F1F23;
+  --text-primary: #F0EFEA;
+  --text-secondary: #8E8E93;
+  --glass-bg: rgba(18, 18, 20, 0.65);
+  --glass-border: rgba(240, 239, 234, 0.10);
+  --glass-highlight: rgba(240, 239, 234, 0.08);
+  --accent: #F0EFEA;
+  --pill-bg: #F0EFEA;
+  --pill-text: #0E0E10;
+  --focus-ring: #F0EFEA;
+  --overlay-bg: rgba(14, 14, 16, 0.94);
+  --timeline-accent: #6B94BD;
+  --timeline-track: rgba(240, 239, 234, 0.12);
+  color-scheme: dark;
+}
