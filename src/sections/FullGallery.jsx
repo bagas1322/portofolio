@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/portfolioData';
@@ -6,8 +6,13 @@ import './FullGallery.css';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-export default function FullGallery({ onBack, onResetScroll }) {
-  const { scrollYProgress } = useScroll();
+export default function FullGallery({ onBack }) {
+  const panelRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    container: panelRef,
+  });
+
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 30,
@@ -15,11 +20,10 @@ export default function FullGallery({ onBack, onResetScroll }) {
   });
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    onResetScroll?.();
-  }, [onResetScroll]);
+    if (panelRef.current) {
+      panelRef.current.scrollTop = 0;
+    }
 
-  useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         onBack?.();
@@ -31,11 +35,15 @@ export default function FullGallery({ onBack, onResetScroll }) {
 
   return (
     <motion.div
+      ref={panelRef}
       className="full-gallery"
-      initial={{ opacity: 0, y: 20 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Design Archive"
+      initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 16 }}
-      transition={{ duration: 0.42, ease: EASE }}
+      exit={{ opacity: 0, y: 20 }}
+      transition={{ duration: 0.38, ease: EASE }}
     >
       <motion.div
         className="full-gallery__progress"
@@ -50,7 +58,7 @@ export default function FullGallery({ onBack, onResetScroll }) {
         aria-label="Back to portfolio"
         initial={{ opacity: 0, x: -12 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.4, delay: 0.08, ease: EASE }}
+        transition={{ duration: 0.36, delay: 0.08, ease: EASE }}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.94 }}
       >
@@ -58,12 +66,12 @@ export default function FullGallery({ onBack, onResetScroll }) {
         <span className="full-gallery__back-label">Back</span>
       </motion.button>
 
-      <main className="full-gallery__container">
+      <div className="full-gallery__container">
         <motion.header
           className="full-gallery__header"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
+          transition={{ duration: 0.44, delay: 0.05, ease: EASE }}
         >
           <h1 className="full-gallery__title">
             Design <strong>Archive</strong>
@@ -76,13 +84,12 @@ export default function FullGallery({ onBack, onResetScroll }) {
             <motion.li
               key={item.title}
               className="archive-card"
-              initial={{ opacity: 0, y: 22, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.15 }}
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               whileTap={{ scale: 0.97 }}
               transition={{
-                duration: 0.48,
-                delay: (idx % 2) * 0.06,
+                duration: 0.42,
+                delay: Math.min(idx * 0.045, 0.36),
                 ease: EASE,
               }}
             >
@@ -90,7 +97,8 @@ export default function FullGallery({ onBack, onResetScroll }) {
                 <img
                   src={item.image}
                   alt={item.title}
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   draggable="false"
                   className="archive-card__img"
                 />
@@ -102,7 +110,7 @@ export default function FullGallery({ onBack, onResetScroll }) {
             </motion.li>
           ))}
         </ul>
-      </main>
+      </div>
     </motion.div>
   );
 }

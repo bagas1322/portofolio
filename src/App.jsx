@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -17,20 +17,20 @@ export default function App() {
   const [preloaderMounted, setPreloaderMounted] = useState(true);
   const [scrollUnlocked, setScrollUnlocked] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
-  const [view, setView] = useState('home');
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const { lenisRef, scrollTo, stop, start } = useLenis(scrollUnlocked);
+  const { scrollTo, stop, start } = useLenis(scrollUnlocked);
 
   useEffect(() => {
-    if (!scrollUnlocked) {
-      document.body.style.overflow = 'hidden';
+    if (!scrollUnlocked || galleryOpen) {
+      stop();
       return () => {
-        document.body.style.overflow = '';
+        if (scrollUnlocked && !galleryOpen) start();
       };
     }
-    document.body.style.overflow = '';
+    start();
     return undefined;
-  }, [scrollUnlocked]);
+  }, [scrollUnlocked, galleryOpen, stop, start]);
 
   const handleCurtainStart = useCallback(() => {
     setScrollUnlocked(true);
@@ -46,29 +46,13 @@ export default function App() {
     setScrollUnlocked(true);
   }, []);
 
-  const resetScrollTop = useCallback(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true });
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [lenisRef]);
-
   const handleOpenGallery = useCallback(() => {
-    resetScrollTop();
-    setView('gallery');
-  }, [resetScrollTop]);
+    setGalleryOpen(true);
+  }, []);
 
   const handleBackFromGallery = useCallback(() => {
-    setView('home');
-    window.setTimeout(() => {
-      const target = document.getElementById('gallery');
-      if (target) {
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(target, { immediate: true, offset: 0 });
-        } else {
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }
-      }
-    }, 80);
-  }, [lenisRef]);
+    setGalleryOpen(false);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -85,42 +69,28 @@ export default function App() {
           />
         )}
 
-        <AnimatePresence mode="wait">
-          {view === 'home' ? (
-            <motion.div
-              key="home-view"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Navbar
-                theme={theme}
-                onToggleTheme={toggleTheme}
-                onNavigate={scrollTo}
-                onLockScroll={stop}
-                onUnlockScroll={start}
-                ready={heroReady}
-              />
+        <Navbar
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onNavigate={scrollTo}
+          onLockScroll={stop}
+          onUnlockScroll={start}
+          ready={heroReady}
+        />
 
-              <main id="main-content">
-                <Hero onNavigate={scrollTo} ready={heroReady} />
-                <About />
-                <Projects />
-                <Gallery onOpenArchive={handleOpenGallery} />
-                <Experience />
-                <Contact />
-              </main>
+        <main id="main-content" aria-hidden={galleryOpen}>
+          <Hero onNavigate={scrollTo} ready={heroReady} />
+          <About />
+          <Projects />
+          <Gallery onOpenArchive={handleOpenGallery} />
+          <Experience />
+          <Contact />
+        </main>
 
-              <Footer onNavigate={scrollTo} />
-            </motion.div>
-          ) : (
-            <FullGallery
-              key="gallery-view"
-              onBack={handleBackFromGallery}
-              onResetScroll={resetScrollTop}
-            />
-          )}
+        <Footer onNavigate={scrollTo} />
+
+        <AnimatePresence>
+          {galleryOpen && <FullGallery key="full-gallery" onBack={handleBackFromGallery} />}
         </AnimatePresence>
       </div>
     </MotionConfig>
